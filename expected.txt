@@ -1,0 +1,22 @@
+Estimates and 95% plant bootstrap intervals
+Guided seconds  91.2901  [81.0098, 95.8635]
+COLMAP seconds  550.5889  [438.0006, 693.7790]
+Reduction (%)  83.1968  [78.5902, 85.4954]
+Speedup  5.9513  [4.6740, 6.8970]
+Guided faster on 27/28 plants
+
+Reference (reviewed), 2320 pods
+Guided MAE (pods)  4.6429  [2.5000, 7.5000]
+Guided MAPE (%)  5.4239  [3.7122, 7.3303]
+COLMAP MAE (pods)  4.5714  [2.7857, 7.1437]
+COLMAP MAPE (%)  5.6799  [3.8906, 7.6554]
+Guided minus COLMAP MAE (pods)  0.0714  [-1.4286, 1.8214]
+Guided minus COLMAP MAPE (percentage points)  -0.2560  [-2.2060, 1.7507]
+
+Reference (manual), 2296 pods
+Guided MAE (pods)  4.8571  [2.5357, 7.8214]
+Guided MAPE (%)  6.0749  [3.6663, 8.9865]
+COLMAP MAE (pods)  5.1429  [3.3571, 7.6429]
+COLMAP MAPE (%)  6.7025  [4.7422, 8.8549]
+Guided minus COLMAP MAE (pods)  -0.2857  [-1.8929, 1.5357]
+Guided minus COLMAP MAPE (percentage points)  -0.6275  [-2.8871, 1.6284]
