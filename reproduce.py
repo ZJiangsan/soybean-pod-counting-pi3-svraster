@@ -22,6 +22,11 @@ def main():
                      ('Reduction (%)', 100*(1-g/c)), ('Speedup', c/g)]:
         report(label, x, idx, np.median)
     print(f'Guided faster on {sum(g<c)}/28 plants')
+    print('\nCumulative camera preparation across 28 plants')
+    print(f'Guided hours  {g.sum()/3600:.2f}')
+    print(f'COLMAP hours  {c.sum()/3600:.2f}')
+    print(f'Hours saved  {(c.sum()-g.sum())/3600:.2f}')
+    print(f'Cumulative reduction (%)  {100*(1-g.sum()/c.sum()):.1f}')
     rows.sort(key=lambda r: r['name'])
     idx = np.random.default_rng(20261214).integers(28, size=(30000, 28))
     for ref in ['reviewed', 'manual']:

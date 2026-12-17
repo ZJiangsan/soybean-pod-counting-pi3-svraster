@@ -5,6 +5,12 @@ Reduction (%)  83.1968  [78.5902, 85.4954]
 Speedup  5.9513  [4.6740, 6.8970]
 Guided faster on 27/28 plants
 
+Cumulative camera preparation across 28 plants
+Guided hours  1.29
+COLMAP hours  5.69
+Hours saved  4.40
+Cumulative reduction (%)  77.3
+
 Reference (reviewed), 2320 pods
 Guided MAE (pods)  4.6429  [2.5000, 7.5000]
 Guided MAPE (%)  5.4239  [3.7122, 7.3303]

@@ -32,8 +32,8 @@ def main():
         if not link.exists():link.symlink_to(Path('counting/alphas').resolve(strict=True),target_is_directory=True)
         strict.process(dest,0)
         n=read(dest/'0/result.json')['strict']
-        print('Recovered count', n, 'published count',55)
-        if n!=55:raise SystemExit('Count differs from published result')
+        print('Recovered count', n, 'reviewed count',55)
+        if n!=55:raise SystemExit('Count differs from reviewed reference count')
     elif a.stage=='render':
         if not a.repo:ap.error('Supply --repo /path/to/svraster')
         subprocess.run([sys.executable,PIPE/'render_geometry.py','--run','geometry','--repo',a.repo],check=True)

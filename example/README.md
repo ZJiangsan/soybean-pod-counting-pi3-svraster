@@ -4,14 +4,26 @@ This example was selected after evaluation. Three plants matched the reviewed re
 
 ## Reviewer instructions
 
-The scripts require the separate plant assets. Check [Releases](https://github.com/ZJiangsan/soybean-pod-counting-pi3-svraster/releases) for the plant archive. If absent, the model files have not been supplied here yet. Download SHA256SUMS and all plant-138.zip files into an empty directory. Set CODE to the absolute path of this repository and run from the download directory on Linux.
+Download [plant-138.zip.part0000](https://github.com/ZJiangsan/soybean-pod-counting-pi3-svraster/releases/download/plant-138-3-1-v1/plant-138.zip.part0000), [plant-138.zip.part0001](https://github.com/ZJiangsan/soybean-pod-counting-pi3-svraster/releases/download/plant-138-3-1-v1/plant-138.zip.part0001) and [SHA256SUMS](https://github.com/ZJiangsan/soybean-pod-counting-pi3-svraster/releases/download/plant-138-3-1-v1/SHA256SUMS) into an empty directory. The automatic source archives do not contain these assets.
+
+From the repository root on Linux, set the download path and run the following in a Python 3 environment. The count test runs on the CPU.
 
 ```bash
+set -e
+CODE="$(pwd)"
+cd /path/to/downloads
 sha256sum -c SHA256SUMS
-if test -f plant-138.zip.part0000; then cat plant-138.zip.part* > plant-138.zip; fi
-unzip plant-138.zip
+cat plant-138.zip.part0000 plant-138.zip.part0001 > plant-138.zip
+unzip -q plant-138.zip -d reviewer_test
+cd reviewer_test
 python -m pip install numpy scipy
 python "$CODE/example/test_plant.py" count
+```
+
+Expected final line on the main branch
+
+```text
+Recovered count 55 reviewed count 55
 ```
 
 The count test repeats association, filtering, merging and strict recovery from cached projections and assignments. Inspect recount/0/result.json and recount/assignments/FieldSoybeanVideos__138-3-1/strict.npz. No checkpoint inference is required for this test.
